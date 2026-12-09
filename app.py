@@ -21,12 +21,11 @@ st.set_page_config(
 
 @st.cache_resource
 def load_files():
-    model = joblib.load("fake_job_model.pkl")
-    vectorizer = joblib.load("fake_job_vectorizer.pkl")
-    return model, vectorizer
+    model = joblib.load("fake_job_detector.pkl")
+    return model
 
 try:
-    model, vectorizer = load_files()
+    model = load_files()
 except Exception as e:
     st.error("Unable to load model files. Check your repository.")
     st.exception(e)
